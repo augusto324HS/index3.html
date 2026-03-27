@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Flight</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0b0f1a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* TELA INICIAL */
+#inicio{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(120deg,#0b0f1a,#1a2b4c);
+    animation:fadeIn 2s;
+}
+
+.logo{
+    font-size:50px;
+    font-weight:bold;
+    position:relative;
+}
+
+.plane{
+    position:absolute;
+    top:50%;
+    left:-100px;
+    font-size:30px;
+    animation:voar 3s linear infinite;
+}
+
+@keyframes voar{
+    0%{left:-100px;}
+    100%{left:110%;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#00c3ff;
+    color:black;
+    cursor:pointer;
+    margin-top:20px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00ffcc;
+}
+
+/* LOGIN / CADASTRO */
+#auth{
+    display:none;
+    padding:40px;
+    text-align:center;
+}
+
+input{
+    display:block;
+    margin:10px auto;
+    padding:10px;
+    width:250px;
+}
+
+/* VIAGENS */
+#viagens{
+    display:none;
+    padding:30px;
+}
+
+.card{
+    background:#1c2a4a;
+    margin:15px;
+    padding:20px;
+    border-radius:10px;
+    display:inline-block;
+    width:250px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.select{
+    margin-top:10px;
+}
+
+/* MAPA */
+#mapa{
+    margin-top:40px;
+    text-align:center;
+}
+
+svg{
+    width:80%;
+    height:300px;
+}
+
+.route{
+    stroke:#00ffcc;
+    stroke-width:3;
+    fill:none;
+    stroke-dasharray:500;
+    stroke-dashoffset:500;
+    animation:draw 5s linear infinite;
+}
+
+@keyframes draw{
+    to{
+        stroke-dashoffset:0;
+    }
+}
+
+.airplane{
+    font-size:20px;
+    position:relative;
+    animation:movePlane 5s linear infinite;
+}
+
+@keyframes movePlane{
+    0%{left:0;}
+    100%{left:80%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<section id="inicio">
+    <div class="logo">
+        ✈️ Star Flight
+        <div class="plane">✈️</div>
+    </div>
+    <button onclick="entrar()">Entrar</button>
+</section>
+
+<!-- LOGIN / CADASTRO -->
+<section id="auth">
+    <h2>Cadastro</h2>
+    <input type="text" placeholder="Nome">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Senha">
+    <button onclick="logar()">Cadastrar</button>
+
+    <h3>Já tem conta?</h3>
+    <button onclick="logar()">Login</button>
+</section>
+
+<!-- VIAGENS -->
+<section id="viagens">
+
+    <h1>Viagens Disponíveis</h1>
+
+    <div class="card">
+        <h3>Paris 🇫🇷</h3>
+        <p>Melhores paradas: Torre Eiffel, Louvre</p>
+
+        <select class="select">
+            <option>Econômica</option>
+            <option>Executiva</option>
+            <option>Primeira Classe</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h3>Rio de Janeiro 🇧🇷</h3>
+        <p>Cristo Redentor, Copacabana</p>
+
+        <select class="select">
+            <option>Econômica</option>
+            <option>Executiva</option>
+            <option>Primeira Classe</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h3>Nova York 🇺🇸</h3>
+        <p>Times Square, Central Park</p>
+
+        <select class="select">
+            <option>Econômica</option>
+            <option>Executiva</option>
+            <option>Primeira Classe</option>
+        </select>
+    </div>
+
+    <!-- MAPA -->
+    <div id="mapa">
+        <h2>Rota do Voo</h2>
+
+        <svg>
+            <path class="route" d="M50 200 Q300 50 600 200"></path>
+        </svg>
+
+        <div class="airplane">✈️</div>
+    </div>
+
+</section>
+
+<script>
+
+function entrar(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("auth").style.display="block";
+}
+
+function logar(){
+    document.getElementById("auth").style.display="none";
+    document.getElementById("viagens").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
